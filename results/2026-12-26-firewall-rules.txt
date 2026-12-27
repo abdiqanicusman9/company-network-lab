@@ -1,0 +1,28 @@
+Firewall rule test, 26 December 2026
+Firewall: OPNsense 26.7.11p3. Test computer: Alpine Linux 3.25.1, 256 MB.
+"Blocked" means no answer and a line in the firewall log with the name of the block rule.
+
+From STAFF (192.168.120.125, address from DHCP), 15:18:47 to 15:19:10
+  DNS on the firewall                    allowed   reached
+  Secure web page on the internet        allowed   reached
+  Control page 192.168.120.1:443         blocked   log: STAFF: block everything private
+  Control page 192.168.55.2:443          blocked   log: STAFF: block everything private
+  Control page 192.168.110.1:443         blocked   log: STAFF: block everything private
+  Firewall WAN address, port 443         blocked   log: STAFF: block everything private
+  SERVERS 192.168.110.10:445             blocked   log: STAFF: block everything private
+  Laptop 192.168.55.1:445                blocked   log: STAFF: block everything private
+  Laptop on its Wi-Fi address, port 445  blocked   log: STAFF: block everything private
+  Ping to the firewall                   blocked   log: STAFF: block everything private
+
+From SERVERS (192.168.110.50, set by hand), 15:21:17 to 15:21:25
+  DNS on the firewall                    allowed   reached
+  Secure web page on the internet        allowed   reached
+  Control page 192.168.110.1:443         blocked   log: SERVERS: block everything private
+  Control page 192.168.55.2:443          blocked   log: SERVERS: block everything private
+  STAFF 192.168.120.125:445              blocked   log: SERVERS: block everything private
+  Laptop 192.168.55.1:445                blocked   log: SERVERS: block everything private
+  Laptop on its Wi-Fi address, port 445  blocked   log: SERVERS: block everything private
+
+Mistake on the way: the first SERVERS test at 15:19:54 was not valid. The test
+computer was still connected to STAFF, so nothing answered. The firewall log had
+no SERVERS lines, and that showed the error. The table above is the repeat.

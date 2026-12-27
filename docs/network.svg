@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Network drawing: the firewall fw01 connects the internet, the laptop, SERVERS and STAFF. SERVERS and STAFF can't reach each other.">
+  <rect x="1" y="1" width="898" height="498" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+  <g stroke="#57606a" stroke-width="2" fill="none">
+    <path d="M450 78V170"/>
+    <path d="M250 215H350"/>
+    <path d="M400 260V300H215V330"/>
+    <path d="M500 260V300H685V330"/>
+  </g>
+  <path d="M390 400H510" stroke="#cf222e" stroke-width="2" stroke-dasharray="6 5"/>
+  <g text-anchor="middle">
+    <rect x="370" y="30" width="160" height="48" rx="24" fill="#f6f8fa" stroke="#57606a"/>
+    <text x="450" y="60" font-size="17" fill="#1f2328">Internet</text>
+
+    <rect x="350" y="170" width="200" height="90" rx="6" fill="#ddf4ff" stroke="#0969da" stroke-width="2"/>
+    <text x="450" y="207" font-size="19" font-weight="600" fill="#1f2328">fw01</text>
+    <text x="450" y="233" font-size="14" fill="#424a53">OPNsense firewall</text>
+
+    <rect x="40" y="170" width="210" height="90" rx="6" fill="#f6f8fa" stroke="#57606a"/>
+    <text x="145" y="207" font-size="17" font-weight="600" fill="#1f2328">Laptop</text>
+    <text x="145" y="233" font-size="14" fill="#424a53">opens the control page</text>
+    <text x="300" y="203" font-size="13" fill="#424a53">192.168.55.2</text>
+
+    <rect x="40" y="330" width="350" height="135" rx="6" fill="#f6f8fa" stroke="#57606a"/>
+    <text x="215" y="360" font-size="17" font-weight="600" fill="#1f2328">SERVERS</text>
+    <text x="215" y="383" font-size="14" fill="#424a53">192.168.110.0/24, firewall is .1</text>
+    <rect x="75" y="400" width="280" height="46" rx="5" fill="#ffffff" stroke="#8c959f" stroke-dasharray="5 4"/>
+    <text x="215" y="428" font-size="14" fill="#424a53">Windows Server, not set up yet</text>
+
+    <rect x="510" y="330" width="350" height="135" rx="6" fill="#f6f8fa" stroke="#57606a"/>
+    <text x="685" y="360" font-size="17" font-weight="600" fill="#1f2328">STAFF</text>
+    <text x="685" y="383" font-size="14" fill="#424a53">192.168.120.0/24, firewall is .1</text>
+    <rect x="545" y="400" width="280" height="46" rx="5" fill="#ffffff" stroke="#8c959f"/>
+    <text x="685" y="428" font-size="14" fill="#424a53">test computer, address from DHCP</text>
+
+    <text x="450" y="390" font-size="14" font-weight="600" fill="#cf222e">blocked</text>
+    <text x="450" y="420" font-size="13" fill="#cf222e">both ways</text>
+  </g>
+</svg>

@@ -1,0 +1,23 @@
+Rules for STAFF and SERVERS, as loaded by pf on fw01 (OPNsense 26.7.11p3).
+From Firewall > Diagnostics > Statistics. The internal ids are left out, and the
+rule names from the control page are added as comments.
+
+em2 = SERVERS, 192.168.110.1/24
+em3 = STAFF,   192.168.120.1/24
+Private_networks = 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16
+
+# STAFF: DNS to the firewall
+@98  pass in quick on em3 inet proto tcp from (em3:network:1) to (em3:1) port = domain flags S/SA keep state
+@99  pass in quick on em3 inet proto udp from (em3:network:1) to (em3:1) port = domain keep state
+# STAFF: block everything private
+@100 block drop in log quick on em3 inet from (em3:network:1) to <Private_networks:3>
+# STAFF: internet
+@101 pass in quick on em3 inet from (em3:network:1) to any flags S/SA keep state
+
+# SERVERS: DNS to the firewall
+@102 pass in quick on em2 inet proto tcp from (em2:network:1) to (em2:1) port = domain flags S/SA keep state
+@103 pass in quick on em2 inet proto udp from (em2:network:1) to (em2:1) port = domain keep state
+# SERVERS: block everything private
+@104 block drop in log quick on em2 inet from (em2:network:1) to <Private_networks:3>
+# SERVERS: internet for updates
+@105 pass in quick on em2 inet from (em2:network:1) to any flags S/SA keep state
